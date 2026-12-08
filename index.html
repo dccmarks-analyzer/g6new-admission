@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>මො/ දුටුගැමුණු ජාතික පාසල - බුත්තල | 2027 6 ශ්‍රේණිය ඇතුළත් කිරීම</title>
+  <style>
+    :root {
+      --primary: #6b0f1a;
+      --primary-dark: #4a0810;
+      --primary-light: #8c1d2b;
+      --gold: #d4af37;
+      --accent: #f9e8ea;
+      --bg: #f5f0f1;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #d6c7c9;
+      --success: #15803d;
+      --error: #b91c1c;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Noto Sans Sinhala", "Iskoola Pota", system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 28px 18px;
+      font-size: 16px;
+    }
+
+    .container {
+      max-width: 1120px;
+      width: 100%;
+      margin: 0 auto;
+      background: var(--card);
+      border-radius: 16px;
+      box-shadow: 0 12px 35px rgba(107, 15, 26, 0.12);
+      overflow: hidden;
+      border: 1px solid #e5d5d7;
+    }
+
+    .header {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary), var(--primary-light));
+      color: #ffffff;
+      padding: 36px 32px;
+      text-align: center;
+      border-bottom: 4px solid var(--gold);
+    }
+
+    .logo-wrap {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+
+    .school-logo {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      background: #ffffff;
+      padding: 6px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+      border: 3px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .school-logo img,
+    .school-logo svg {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .header h1 {
+      font-size: 1.85rem;
+      margin-bottom: 8px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+
+    .header p {
+      font-size: 1.15rem;
+      opacity: 0.96;
+    }
+
+    .badge {
+      display: inline-block;
+      margin-top: 12px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(212, 175, 55, 0.55);
+      padding: 5px 16px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      color: #fff8e7;
+    }
+
+    form {
+      padding: 36px 40px;
+    }
+
+    .section-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin: 26px 0 16px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--accent);
+    }
+
+    .section-title:first-child {
+      margin-top: 0;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .field {
+      margin-bottom: 18px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    label {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 7px;
+      color: #2b1d1f;
+    }
+
+    .req {
+      color: var(--error);
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 13px 15px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      font-size: 1rem;
+      font-family: inherit;
+      background: #fff;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(107, 15, 26, 0.15);
+    }
+
+    textarea {
+      min-height: 110px;
+      resize: vertical;
+    }
+
+    .actions {
+      margin-top: 28px;
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      flex: 1;
+      min-width: 200px;
+      padding: 15px 24px;
+      border: none;
+      border-radius: 9px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: transform 0.1s, opacity 0.2s, background-color 0.2s;
+    }
+
+    button:active {
+      transform: scale(0.99);
+    }
+
+    .btn-submit {
+      background-color: var(--primary);
+      color: #fff;
+    }
+
+    .btn-submit:hover {
+      background-color: var(--primary-light);
+    }
+
+    .btn-submit:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .btn-reset {
+      background-color: #ece6e7;
+      color: #3f2e30;
+      flex: 0 0 auto;
+    }
+
+    .btn-reset:hover {
+      background-color: #dfd5d6;
+    }
+
+    .status-box {
+      margin-top: 20px;
+      padding: 16px 18px;
+      border-radius: 9px;
+      display: none;
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .status-box.success {
+      display: block;
+      background-color: #dcfce7;
+      color: var(--success);
+      border: 1px solid #86efac;
+    }
+
+    .status-box.error {
+      display: block;
+      background-color: #fee2e2;
+      color: var(--error);
+      border: 1px solid #fca5a5;
+    }
+
+    footer {
+      text-align: center;
+      padding: 18px;
+      font-size: 0.92rem;
+      color: var(--muted);
+      background: #faf6f7;
+      border-top: 1px solid #eadcdd;
+    }
+
+    .brand-soft {
+      color: #16a34a;
+      font-weight: 700;
+    }
+
+    @media (max-width: 640px) {
+      form {
+        padding: 24px 18px;
+      }
+      .header h1 {
+        font-size: 1.45rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="logo-wrap">
+        <div class="school-logo" title="මො/ දුටුගැමුණු ජාතික පාසල - බුත්තල">
+          <!-- ඔබේ පාසලේ නිල ලාංඡනය (logo.png හෝ Base64 URL) පහත img tag එකට යෙදිය හැකිය -->
+          <img src="logo.png" alt="පාසල් ලාංඡනය" onerror="this.style.display='none'; document.getElementById('defaultCrest').style.display='block';" />
+          <svg id="defaultCrest" style="display:none;" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="60" cy="60" r="56" fill="#6b0f1a" stroke="#d4af37" stroke-width="4"/>
+            <path d="M35 28 H85 V64 C85 84 60 96 60 96 C60 96 35 84 35 64 Z" fill="#ffffff" stroke="#d4af37" stroke-width="3"/>
+            <path d="M60 36 L64 48 L76 48 L66 55 L70 67 L60 60 L50 67 L54 55 L44 48 L56 48 Z" fill="#6b0f1a"/>
+            <rect x="44" y="72" width="32" height="5" rx="2" fill="#d4af37"/>
+          </svg>
+        </div>
+      </div>
+      <h1>මො/ දුටුගැමුණු ජාතික පාසල - බුත්තල</h1>
+      <p>2027 වර්ෂය සඳහා 6 ශ්‍රේණියට සිසුන් ඇතුළත් කර ගැනීමේ අයදුම්පත</p>
+      <span class="badge">සබැඳි අයදුම්පත් පද්ධතිය</span>
+    </div>
+
+    <form id="admissionForm">
+      <div class="section-title">1. ශිෂ්‍යයාගේ මූලික තොරතුරු</div>
+      <div class="grid">
+        <div class="field">
+          <label for="studentFullName">ශිෂ්‍යයාගේ සම්පූර්ණ නම <span class="req">*</span></label>
+          <input type="text" id="studentFullName" name="studentFullName" required placeholder="උදා: කවිඳු රත්නායක" />
+        </div>
+        <div class="field">
+          <label for="birthDate">උපන් දිනය <span class="req">*</span></label>
+          <input type="date" id="birthDate" name="birthDate" required />
+        </div>
+        <div class="field">
+          <label for="gender">ස්ත්‍රී / පුරුෂ භාවය <span class="req">*</span></label>
+          <select id="gender" name="gender" required>
+            <option value="">තෝරන්න</option>
+            <option value="පිරිමි">පිරිමි</option>
+            <option value="ගැහැණු">ගැහැණු</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="grade5ExamIndex">5 ශ්‍රේණිය ශිෂ්‍යත්ව විභාග අංකය</label>
+          <input type="text" id="grade5ExamIndex" name="grade5ExamIndex" placeholder="විභාග අංකය (ඇත්නම්)" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="address">ස්ථිර ලිපිනය <span class="req">*</span></label>
+        <input type="text" id="address" name="address" required placeholder="නිවසේ අංකය / පාර / ගම / බුත්තල" />
+      </div>
+
+      <div class="section-title">2. දෙමාපිය / භාරකරු තොරතුරු සහ ඇතුළත් වීමේ කාණ්ඩය</div>
+      <div class="grid">
+        <div class="field">
+          <label for="parentName">මව / පියා / භාරකරුගේ නම <span class="req">*</span></label>
+          <input type="text" id="parentName" name="parentName" required />
+        </div>
+        <div class="field">
+          <label for="parentNIC">ජාතික හැඳුනුම්පත් අංකය (NIC) <span class="req">*</span></label>
+          <input type="text" id="parentNIC" name="parentNIC" required placeholder="198012345678 හෝ 801234567V" />
+        </div>
+        <div class="field">
+          <label for="phoneNumber">දුරකථන අංකය <span class="req">*</span></label>
+          <input type="tel" id="phoneNumber" name="phoneNumber" required placeholder="07X XXX XXXX" />
+        </div>
+        <div class="field">
+          <label for="admissionCategory">ඇතුළත් වීමේ කාණ්ඩය <span class="req">*</span></label>
+          <select id="admissionCategory" name="admissionCategory" required>
+            <option value="">කාණ්ඩය තෝරන්න</option>
+            <option value="5 ශ්‍රේණිය ශිෂ්‍යත්ව ප්‍රතිඵල">5 ශ්‍රේණිය ශිෂ්‍යත්ව ප්‍රතිඵල</option>
+            <option value="පදිංචිය මත">පදිංචිය මත</option>
+            <option value="පැරණි ශිෂ්‍ය / සහෝදර කාණ්ඩය">පැරණි ශිෂ්‍ය / සහෝදර කාණ්ඩය</option>
+            <option value="වෙනත් / රජයේ සේවක">වෙනත් / රජයේ සේවක</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="notes">අතිරේක විස්තර / සටහන්</label>
+        <textarea id="notes" name="notes" placeholder="අදාළ අතිරේක තොරතුරු ඇත්නම් මෙහි සඳහන් කරන්න..."></textarea>
+      </div>
+
+      <div class="actions">
+        <button type="submit" class="btn-submit" id="submitBtn">අයදුම්පත ඉදිරිපත් කරන්න</button>
+        <button type="reset" class="btn-reset">හිස් කරන්න</button>
+      </div>
+
+      <div id="statusBox" class="status-box" role="alert"></div>
+    </form>
+
+    <footer>
+      2026 | Kelum Konara | Smart<span class="brand-soft">Soft</span>
+    </footer>
+  </div>
+
+  <script>
+    // ඔබේ Google Apps Script Web App URL එක පහත quote තුළ යොදන්න (පරිශීලකයාට නොපෙනේ)
+    const BACKEND_ENDPOINT = "YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE";
+
+    const form = document.getElementById("admissionForm");
+    const submitBtn = document.getElementById("submitBtn");
+    const statusBox = document.getElementById("statusBox");
+
+    function showStatus(type, message) {
+      statusBox.className = "status-box " + type;
+      statusBox.textContent = message;
+    }
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      if (!BACKEND_ENDPOINT || BACKEND_ENDPOINT.includes("YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE")) {
+        showStatus("error", "පද්ධතිය දැනට සක්‍රීය කර නොමැත. පසුව නැවත උත්සාහ කරන්න.");
+        return;
+      }
+
+      const payload = {
+        studentFullName: form.studentFullName.value.trim(),
+        birthDate: form.birthDate.value,
+        gender: form.gender.value,
+        grade5ExamIndex: form.grade5ExamIndex.value.trim(),
+        address: form.address.value.trim(),
+        parentName: form.parentName.value.trim(),
+        parentNIC: form.parentNIC.value.trim(),
+        phoneNumber: form.phoneNumber.value.trim(),
+        admissionCategory: form.admissionCategory.value,
+        notes: form.notes.value.trim()
+      };
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "තැන්පත් කරමින් පවතී...";
+      statusBox.className = "status-box";
+
+      try {
+        await fetch(BACKEND_ENDPOINT, {
+          method: "POST",
+          mode: "no-cors",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify(payload)
+        });
+
+        showStatus("success", "ඔබගේ අයදුම්පත සාර්ථකව ඉදිරිපත් කරන ලදී.");
+        form.reset();
+      } catch (err) {
+        showStatus("error", "දත්ත යැවීමේදී දෝෂයක් ඇති විය. අන්තර්ජාල සම්බන්ධතාව පරීක්ෂා කර නැවත උත්සාහ කරන්න.");
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "අයදුම්පත ඉදිරිපත් කරන්න";
+      }
+    });
+  </script>
+</body>
+</html>
