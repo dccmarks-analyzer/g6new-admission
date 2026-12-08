@@ -369,11 +369,14 @@
           <label for="grade5ExamIndex" data-i18n="lblIndex">5 ශ්‍රේණිය ශිෂ්‍යත්ව විභාග අංකය</label>
           <input type="text" id="grade5ExamIndex" name="grade5ExamIndex" data-placeholder-si="විභාග අංකය (ඇත්නම්)" data-placeholder-en="Exam Index Number (if applicable)" placeholder="විභාග අංකය (ඇත්නම්)" />
         </div>
-      </div>
-
-      <div class="field">
-        <label for="address"><span data-i18n="lblAddress">ස්ථිර ලිපිනය</span> <span class="req">*</span></label>
-        <input type="text" id="address" name="address" required data-placeholder-si="නිවසේ අංකය / පාර / ගම / බුත්තල" data-placeholder-en="House No / Road / Village / Buttala" placeholder="නිවසේ අංකය / පාර / ගම / බුත්තල" />
+        <div class="field">
+          <label for="scholarshipMarks" data-i18n="lblMarks">ශිෂ්‍යත්ව විභාගයෙන් ලබාගත් ලකුණු</label>
+          <input type="text" id="scholarshipMarks" name="scholarshipMarks" inputmode="numeric" data-placeholder-si="ලබාගත් ලකුණු ඇතුළත් කරන්න (උදා: 162)" data-placeholder-en="Enter marks obtained (e.g., 162)" placeholder="ලබාගත් ලකුණු ඇතුළත් කරන්න (උදා: 162)" />
+        </div>
+        <div class="field">
+          <label for="address"><span data-i18n="lblAddress">ස්ථිර ලිපිනය</span> <span class="req">*</span></label>
+          <input type="text" id="address" name="address" required data-placeholder-si="නිවසේ අංකය / පාර / ගම / බුත්තල" data-placeholder-en="House No / Road / Village / Buttala" placeholder="නිවසේ අංකය / පාර / ගම / බුත්තල" />
+        </div>
       </div>
 
       <div class="section-title" data-i18n="sec2">2. දෙමාපිය / භාරකරු තොරතුරු සහ ඇතුළත් වීමේ කාණ්ඩය</div>
@@ -391,13 +394,22 @@
           <input type="tel" id="phoneNumber" name="phoneNumber" required placeholder="07X XXX XXXX" />
         </div>
         <div class="field">
-          <label for="admissionCategory"><span data-i18n="lblCategory">ඇතුළත් වීමේ කාණ්ඩය</span> <span class="req">*</span></label>
-          <select id="admissionCategory" name="admissionCategory" required>
-            <option value="" data-i18n="optSelectCat">කාණ්ඩය තෝරන්න</option>
-            <option value="5 ශ්‍රේණිය ශිෂ්‍යත්ව ප්‍රතිඵල / Grade 5 Scholarship" data-i18n="catScholarship">5 ශ්‍රේණිය ශිෂ්‍යත්ව ප්‍රතිඵල</option>
-            <option value="පදිංචිය මත / Proximity (Residence)" data-i18n="catResidence">පදිංචිය මත</option>
-            <option value="පැරණි ශිෂ්‍ය / සහෝදර කාණ්ඩය / Past Pupil & Sibling" data-i18n="catAlumni">පැරණි ශිෂ්‍ය / සහෝදර කාණ්ඩය</option>
-            <option value="වෙනත් / රජයේ සේවක / Other & Transfer" data-i18n="catOther">වෙනත් / රජයේ සේවක</option>
+          <label for="grade1Category"><span data-i18n="lblGrade1Cat">පළමු ශ්‍රේණියේදී ඇතුළත් වූ ගණය</span> <span class="req">*</span></label>
+          <select id="grade1Category" name="grade1Category" required>
+            <option value="" data-i18n="optSelectG1">ගණය තෝරන්න</option>
+            <option value="1. ආසන්න පදිංචිය / Proximity (Residence)" data-i18n="g1Proximity">1. ආසන්න පදිංචිය</option>
+            <option value="2. ආදි ශිෂ්‍ය පදනම / Past Pupil Basis" data-i18n="g1Alumni">2. ආදි ශිෂ්‍ය පදනම</option>
+            <option value="3. කාර්ය මණ්ඩල පදනම / Staff Basis" data-i18n="g1Staff">3. කාර්ය මණ්ඩල පදනම</option>
+            <option value="4. ස්ථාන මාරු / Transfer Basis" data-i18n="g1Transfer">4. ස්ථාන මාරු</option>
+            <option value="5. ආරක්ෂක සේවා / Armed Forces & Police" data-i18n="g1Forces">5. ආරක්ෂක සේවා</option>
+          </select>
+        </div>
+        <div class="field" style="grid-column: 1 / -1;">
+          <label for="grade6Basis"><span data-i18n="lblGrade6Basis">6 ශ්‍රේණියට ඇතුළත් වන පදනම</span> <span class="req">*</span></label>
+          <select id="grade6Basis" name="grade6Basis" required>
+            <option value="" data-i18n="optSelectG6">පදනම තෝරන්න</option>
+            <option value="1. අමාත්‍යාංශ ලැයිස්තුවෙන් (ශිෂ්‍යත්ව ලකුණු 155 ට වැඩි) / Ministry List (Scholarship Marks > 155)" data-i18n="g6Ministry">1. අමාත්‍යාංශ ලැයිස්තුවෙන් (ශිෂ්‍යත්ව ලකුණු 155 ට වැඩි)</option>
+            <option value="2. පෝෂිත පාසලෙන් / Feeder School" data-i18n="g6Feeder">2. පෝෂිත පාසලෙන්</option>
           </select>
         </div>
       </div>
@@ -438,17 +450,23 @@
         optMale: "පිරිමි",
         optFemale: "ගැහැණු",
         lblIndex: "5 ශ්‍රේණිය ශිෂ්‍යත්ව විභාග අංකය",
+        lblMarks: "ශිෂ්‍යත්ව විභාගයෙන් ලබාගත් ලකුණු",
         lblAddress: "ස්ථිර ලිපිනය",
         sec2: "2. දෙමාපිය / භාරකරු තොරතුරු සහ ඇතුළත් වීමේ කාණ්ඩය",
         lblParentName: "මව / පියා / භාරකරුගේ නම",
         lblNIC: "ජාතික හැඳුනුම්පත් අංකය (NIC)",
         lblPhone: "දුරකථන අංකය",
-        lblCategory: "ඇතුළත් වීමේ කාණ්ඩය",
-        optSelectCat: "කාණ්ඩය තෝරන්න",
-        catScholarship: "5 ශ්‍රේණිය ශිෂ්‍යත්ව ප්‍රතිඵල",
-        catResidence: "පදිංචිය මත",
-        catAlumni: "පැරණි ශිෂ්‍ය / සහෝදර කාණ්ඩය",
-        catOther: "වෙනත් / රජයේ සේවක",
+        lblGrade1Cat: "පළමු ශ්‍රේණියේදී ඇතුළත් වූ ගණය",
+        optSelectG1: "ගණය තෝරන්න",
+        g1Proximity: "1. ආසන්න පදිංචිය",
+        g1Alumni: "2. ආදි ශිෂ්‍ය පදනම",
+        g1Staff: "3. කාර්ය මණ්ඩල පදනම",
+        g1Transfer: "4. ස්ථාන මාරු",
+        g1Forces: "5. ආරක්ෂක සේවා",
+        lblGrade6Basis: "6 ශ්‍රේණියට ඇතුළත් වන පදනම",
+        optSelectG6: "පදනම තෝරන්න",
+        g6Ministry: "1. අමාත්‍යාංශ ලැයිස්තුවෙන් (ශිෂ්‍යත්ව ලකුණු 155 ට වැඩි)",
+        g6Feeder: "2. පෝෂිත පාසලෙන්",
         lblNotes: "අතිරේක විස්තර / සටහන්",
         btnSubmit: "අයදුම්පත ඉදිරිපත් කරන්න",
         btnSubmitting: "තැන්පත් කරමින් පවතී...",
@@ -469,17 +487,23 @@
         optMale: "Male",
         optFemale: "Female",
         lblIndex: "Grade 5 Scholarship Exam Index No.",
+        lblMarks: "Marks Obtained in Scholarship Exam",
         lblAddress: "Permanent Address",
         sec2: "2. Parent / Guardian Details & Admission Category",
         lblParentName: "Parent / Guardian Full Name",
         lblNIC: "National Identity Card No. (NIC)",
         lblPhone: "Contact Phone Number",
-        lblCategory: "Admission Category",
-        optSelectCat: "Select Category",
-        catScholarship: "Grade 5 Scholarship Results",
-        catResidence: "Residence / Proximity Basis",
-        catAlumni: "Past Pupil / Sibling Category",
-        catOther: "Other / Government Service Transfer",
+        lblGrade1Cat: "Category Admitted in Grade 1",
+        optSelectG1: "Select Category",
+        g1Proximity: "1. Proximity (Residence)",
+        g1Alumni: "2. Past Pupil Basis",
+        g1Staff: "3. Staff Basis",
+        g1Transfer: "4. Transfer Basis",
+        g1Forces: "5. Armed Forces / Security Services",
+        lblGrade6Basis: "Basis of Admission to Grade 6",
+        optSelectG6: "Select Basis",
+        g6Ministry: "1. From Ministry List (Scholarship Marks > 155)",
+        g6Feeder: "2. From Feeder School",
         lblNotes: "Additional Details / Remarks",
         btnSubmit: "Submit Application",
         btnSubmitting: "Submitting...",
@@ -533,11 +557,13 @@
         birthDate: form.birthDate.value,
         gender: form.gender.value,
         grade5ExamIndex: form.grade5ExamIndex.value.trim(),
+        scholarshipMarks: form.scholarshipMarks.value.trim(),
         address: form.address.value.trim(),
         parentName: form.parentName.value.trim(),
         parentNIC: form.parentNIC.value.trim(),
         phoneNumber: form.phoneNumber.value.trim(),
-        admissionCategory: form.admissionCategory.value,
+        grade1Category: form.grade1Category.value,
+        grade6Basis: form.grade6Basis.value,
         notes: form.notes.value.trim()
       };
 
